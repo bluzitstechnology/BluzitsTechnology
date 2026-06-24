@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+<title>Bluzits Technology | Desarrollo Web y Marketing en Quibdó</title>
+
+<meta name="description" content="Agencia digital en Quibdó, Chocó. Creación de páginas web, diseño de landing pages, gestión de redes sociales y edición de video profesional para empresas.">
+
+<meta name="keywords" content="Bluzits Technology, diseño web Quibdó, marketing digital Chocó, páginas web Quibdó, edición de video Quibdó, creadores de contenido Chocó, agencias digitales Colombia">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bluzits Technology | Agencia Digital en Quibdó">
+<meta property="og:description" content="Diseño web, landing pages y edición de video profesional en el Chocó. Llevamos tu negocio al siguiente nivel.">
+<meta property="og:url" content="https://bluzitstechnology.github.io/bluzits"> <meta property="og:image" content="https://tuusuario.github.io/bluzits/assets/preview.png"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== BASE Y RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark-core: #090b0f;
+            --bg-dark-card: #131722;
+            --bg-dark-studio: #1c2130;
+            --neon-green: #00ff7f;
+            --neon-green-hover: #00e672;
+            --gold-premium: #f3c623;
+            --text-light-pure: #ffffff;
+            --text-light-muted: #94a3b8;
+            --border-glow: #22293a;
+            --footer-glow: rgba(0, 255, 127, 0.15);
+            
+            /* Colores del Mundial */
+            --world-cup-gold: #FFD700;
+            --world-cup-green: #00A859;
+            --world-cup-red: #E31837;
+            --world-cup-blue: #003DA5;
+            --world-cup-white: #FFFFFF;
+            --world-cup-dark: #1a1a2e;
+            
+            --discord-bg: #1e1f22;
+            --discord-card: #2b2d31;
+            --discord-hover: #35373c;
+            --discord-border: #3f4147;
+            --discord-text: #dbdee1;
+            --discord-muted: #949ba4;
+            --discord-green: #23a55a;
+            --discord-green-hover: #1e8d4b;
+            --discord-blurple: #5865f2;
+            --discord-blurple-hover: #4752c4;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-dark-core);
+            color: var(--text-light-pure);
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            transition: background 0.3s ease;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===== HEADER TEMÁTICO MUNDIAL ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
+            background-size: 400% 400%;
+            animation: worldCupGradient 6s ease infinite;
+            border-bottom: 3px solid var(--world-cup-gold);
+            box-shadow: 0 4px 30px rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Efecto de césped en el header */
+        header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--world-cup-green) 0px,
+                var(--world-cup-green) 20px,
+                #007a3d 20px,
+                #007a3d 40px
+            );
+            animation: grassMove 2s linear infinite;
+        }
+
+        @keyframes grassMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 0; }
+        }
+
+        @keyframes worldCupGradient {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 0%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Balón animado en el header */
+        .header-ball {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 35px;
+            animation: ballBounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+            z-index: 2;
+        }
+
+        @keyframes ballBounce {
+            0%, 100% { transform: translateY(-50%) rotate(0deg) scale(1); }
+            25% { transform: translateY(-70%) rotate(90deg) scale(1.1); }
+            50% { transform: translateY(-50%) rotate(180deg) scale(1); }
+            75% { transform: translateY(-30%) rotate(270deg) scale(1.05); }
+        }
+
+        /* Estrellas decorativas en el header */
+        .header-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            color: var(--world-cup-gold);
+            font-size: 14px;
+            animation: starFloat 4s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        .star:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .star:nth-child(2) { top: 20%; left: 20%; animation-delay: 0.5s; font-size: 10px; }
+        .star:nth-child(3) { top: 15%; right: 15%; animation-delay: 1s; font-size: 18px; }
+        .star:nth-child(4) { top: 30%; right: 5%; animation-delay: 1.5s; font-size: 12px; }
+        .star:nth-child(5) { top: 5%; left: 50%; animation-delay: 2s; font-size: 16px; }
+
+        @keyframes starFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-10px) rotate(180deg) scale(1.3); opacity: 1; }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            display: block;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+            transition: all 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05) rotate(-5deg);
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.7));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+            z-index: 2;
+            position: relative;
+        }
+
+        .logo-text .brand {
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--world-cup-gold), #FF6B00, var(--world-cup-gold));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: goldShine 3s ease-in-out infinite;
+            text-shadow: none;
+            letter-spacing: 1px;
+        }
+
+        @keyframes goldShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .logo-text .sub {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--world-cup-white);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 168, 89, 0.5);
+        }
+
+        .logo-text .sub .flag {
+            display: inline-block;
+            animation: flagWave 2s ease-in-out infinite;
+        }
+
+        @keyframes flagWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        /* Badge de "Mundial" en el header */
+        .world-cup-badge {
+            background: linear-gradient(135deg, var(--world-cup-gold), #FF6B00);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            color: #1a1a2e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+            position: relative;
+            animation: badgePulse 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+
+        /* Efecto de confeti en el header */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            top: -10px;
+            animation: confettiFall linear infinite;
+        }
+
+        .confetti:nth-child(1) { left: 10%; animation-duration: 3s; background: var(--world-cup-gold); animation-delay: 0s; }
+        .confetti:nth-child(2) { left: 25%; animation-duration: 4s; background: var(--world-cup-green); animation-delay: 0.5s; }
+        .confetti:nth-child(3) { left: 40%; animation-duration: 3.5s; background: var(--world-cup-red); animation-delay: 1s; }
+        .confetti:nth-child(4) { left: 55%; animation-duration: 4.5s; background: var(--world-cup-blue); animation-delay: 0.3s; }
+        .confetti:nth-child(5) { left: 70%; animation-duration: 3.2s; background: var(--world-cup-gold); animation-delay: 0.8s; }
+        .confetti:nth-child(6) { left: 85%; animation-duration: 3.8s; background: var(--world-cup-red); animation-delay: 1.2s; }
+        .confetti:nth-child(7) { left: 50%; animation-duration: 4.2s; background: var(--world-cup-green); animation-delay: 0.6s; }
+        .confetti:nth-child(8) { left: 15%; animation-duration: 3.6s; background: var(--world-cup-blue); animation-delay: 0.9s; }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(100px) rotate(720deg) scale(0.5); opacity: 0; }
+        }
+
+        main {
+            padding-top: 80px;
+        }
+
+        .section-wrapper {
+            padding: 36px 24px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-green);
+            margin-bottom: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-publicitario {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background-color: var(--bg-dark-card);
+        }
+
+        .hero-track {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .hero-slide {
+            width: 33.333%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(9, 11, 15, 0.95) 40%, rgba(9, 11, 15, 0.4) 70%, transparent);
+            z-index: 1;
+        }
+
+        .hero-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-badge {
+            position: absolute;
+            top: 20px;
+            left: 24px;
+            background: rgba(0, 255, 127, 0.15);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+        }
+
+        .hero-tagline {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold-premium);
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .hero-desc {
+            font-size: 13px;
+            color: var(--text-light-muted);
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            gap: 6px;
+            z-index: 3;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--neon-green);
+            width: 18px;
+            border-radius: 4px;
+        }
+
+        .stories-container {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .stories-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story-card {
+            position: relative;
+            min-width: 120px;
+            width: 120px;
+            height: 190px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border-glow);
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .story-card:active {
+            transform: scale(0.96);
+        }
+
+        .story-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-icon-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(19, 23, 34, 0.85);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .story-name {
+            position: absolute;
+            bottom: 12px;
+            left: 10px;
+            right: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-light-pure);
+            z-index: 2;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .story-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-dark-core) 10%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .services-section {
+            background-color: var(--bg-dark-studio);
+            border-top: 1px solid var(--border-glow);
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .service-card {
+            background-color: var(--bg-dark-card);
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-glow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 24px;
+            background: var(--bg-dark-card);
+        }
+
+        .service-header i {
+            color: var(--neon-green);
+            font-size: 18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 255, 127, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-light-pure);
+        }
+
+        .service-image-wrapper {
+            width: 100%;
+            height: 250px;
+            background: #0f131c;
+            position: relative;
+        }
+
+        .service-img,
+        .service-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            display: block;
+            pointer-events: none;
+        }
+
+        .service-info {
+            padding: 20px 24px;
+            background: var(--bg-dark-card);
+        }
+
+        .service-desc {
+            font-size: 14px;
+            color: var(--text-light-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .services-carousel-container {
+            width: 100%;
+            overflow: hidden;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            padding: 20px 0;
+            position: relative;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        .services-carousel-container:active {
+            cursor: grabbing;
+        }
+
+        .services-carousel-track {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            padding: 0 24px;
+            will-change: transform;
+            transition: none;
+        }
+
+        .services-carousel-track .service-card {
+            flex: 0 0 280px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+            background-color: var(--bg-dark-card);
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-glow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .services-carousel-track .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 255, 127, 0.2);
+            border-color: var(--neon-green);
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--neon-green), #00c853);
+            border: none;
+            border-radius: 12px;
+            color: var(--bg-dark-core);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 255, 127, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        .suggested-card {
+            min-width: 150px;
+            width: 150px;
+            background: var(--bg-dark-card);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-glow);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .suggested-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-green);
+        }
+
+        .suggested-banner-box {
+            width: 100%;
+            height: 90px;
+            background: #0f131c;
+        }
+
+        .suggested-banner-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .suggested-info {
+            padding: 12px;
+            text-align: center;
+        }
+
+        .suggested-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .btn-view-profile {
+            width: 100%;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glow);
+            color: var(--gold-premium);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.2s ease;
+        }
+
+        .btn-view-profile:hover {
+            background: var(--gold-premium);
+            color: var(--bg-dark-core);
+            border-color: var(--gold-premium);
+        }
+
+        .fullscreen-recommendation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fullscreen-recommendation-modal.active {
+            display: flex;
+        }
+
+        .fullscreen-modal-content {
+            background: linear-gradient(135deg, var(--bg-dark-card), var(--bg-dark-studio));
+            border-radius: 24px;
+            padding: 40px 32px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid var(--neon-green);
+            box-shadow: 0 0 50px rgba(0, 255, 127, 0.2);
+        }
+
+        .fullscreen-modal-content p {
+            font-size: 18px;
+            color: var(--text-light-pure);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .fullscreen-ok-btn {
+            background: linear-gradient(135deg, var(--neon-green), #00c853);
+            border: none;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--bg-dark-core);
+            cursor: pointer;
+        }
+
+        .case-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .case-modal-overlay.active {
+            display: flex;
+        }
+
+        .case-modal-container {
+            background: #ffffff;
+            width: 100%;
+            height: 100%;
+            max-width: 1200px;
+            max-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .case-modal-img-box {
+            width: 100%;
+            height: 55vh;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #000;
+        }
+
+        .case-modal-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .case-modal-body-wrapper {
+            flex-grow: 1;
+            overflow-y: auto;
+            background: #ffffff;
+        }
+
+        .case-modal-body {
+            padding: 2rem 5% 1.5rem;
+            background: #ffffff;
+        }
+
+        .case-modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #111;
+        }
+
+        .case-modal-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+            max-width: 700px;
+        }
+
+        .case-modal-footer {
+            position: sticky;
+            bottom: 0;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .case-modal-footer .btn-close-bottom {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #111;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .case-modal-footer .btn-action {
+            flex: 1;
+        }
+
+        .story-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(9, 11, 15, 0.98);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .story-modal.active {
+            display: flex;
+        }
+
+        .story-modal-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background-color: var(--bg-dark-core);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-video-box {
+            width: 100%;
+            height: 55vh;
+            background: #000;
+            flex-shrink: 0;
+        }
+
+        .story-video-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .story-modal-body {
+            padding: 24px 20px;
+            background: var(--bg-dark-core);
+            flex-grow: 1;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .story-modal-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .story-modal-desc {
+            font-size: 14px;
+            color: var(--text-light-muted);
+            line-height: 1.6;
+        }
+
+        .story-desc-full {
+            display: none;
+        }
+
+        .story-desc-full.show {
+            display: inline;
+        }
+
+        .btn-ver-mas {
+            background: none;
+            border: none;
+            color: var(--neon-green);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .story-hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .story-hashtag {
+            background: rgba(0, 255, 127, 0.1);
+            border: 1px solid rgba(0, 255, 127, 0.3);
+            color: var(--neon-green);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .story-modal-footer {
+            position: sticky;
+            bottom: 0;
+            padding: 16px 20px;
+            background: var(--bg-dark-core);
+            border-top: 1px solid var(--border-glow);
+            display: flex;
+            gap: 12px;
+        }
+
+        .story-modal-footer .btn-close-bottom {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-glow);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .story-modal-footer .btn-action {
+            flex: 1;
+        }
+
+        .story-form-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark-core);
+            padding: 24px 20px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            overflow-y: auto;
+        }
+
+        .story-form-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .btn-cerrar-form {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            border: none;
+            color: var(--bg-dark-core);
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(9, 11, 15, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 2500;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-modal.active {
+            display: flex;
+        }
+
+        .form-container {
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background-color: var(--bg-dark-card);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .service-preview {
+            background: var(--bg-dark-studio);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .service-preview-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: var(--bg-dark-core);
+        }
+
+        .service-preview-info {
+            flex: 1;
+        }
+
+        .service-preview-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--neon-green);
+            margin-bottom: 6px;
+        }
+
+        .service-preview-desc {
+            font-size: 12px;
+            color: var(--text-light-muted);
+            line-height: 1.4;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .form-header h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--neon-green);
+        }
+
+        .form-close-btn {
+            background: none;
+            border: none;
+            color: var(--text-light-muted);
+            font-size: 20px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .form-close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-light-muted);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: var(--bg-dark-core);
+            border: 1px solid var(--border-glow);
+            padding: 14px;
+            border-radius: 10px;
+            color: var(--text-light-pure);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--neon-green);
+        }
+
+        footer {
+            background: linear-gradient(180deg, var(--bg-dark-core) 0%, #0a0d14 100%);
+            border-top: 2px solid var(--border-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), var(--gold-premium), var(--neon-green), transparent);
+            animation: borderGlow 3s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .footer-form-box {
+            background: linear-gradient(135deg, rgba(19, 23, 34, 0.9), rgba(28, 33, 48, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 44px 24px;
+            border-bottom: 1px solid var(--border-glow);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-form-box h3 {
+            font-size: 22px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--neon-green), var(--gold-premium));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-form-box p {
+            font-size: 13px;
+            color: var(--text-light-muted);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .btn-submit-corp {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--gold-premium), #dca60b);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit-corp::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-submit-corp:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit-corp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(243, 198, 35, 0.3);
+        }
+
+        .footer-social {
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-stories-container {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .contact-bubble-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .contact-bubble-card:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        .contact-bubble-card:active {
+            transform: scale(0.95);
+        }
+
+        .social-card {
+            width: 70px;
+            height: 70px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .social-card:hover::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: inherit;
+            filter: blur(8px);
+            opacity: 0.6;
+            z-index: -1;
+            animation: pulse 1s ease infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+
+        .social-card.tiktok {
+            background: linear-gradient(135deg, #000000, #1a1a1a, #00f2ea, #ff0050);
+            background-size: 200% 200%;
+            animation: gradientBG 3s ease infinite;
+        }
+
+        .social-card.whatsapp {
+            background: linear-gradient(135deg, #075e54, #128c7e, #25d366);
+            background-size: 200% 200%;
+            animation: gradientBG 3s ease infinite;
+        }
+
+        .social-card.facebook {
+            background: linear-gradient(135deg, #1877f2, #3b5998, #4267B2);
+            background-size: 200% 200%;
+            animation: gradientBG 3s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .social-card i {
+            font-size: 32px;
+            color: white;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .contact-bubble-card:hover .social-card i {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .contact-bubble-card span {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light-muted);
+            transition: all 0.3s ease;
+        }
+
+        .contact-bubble-card:hover span {
+            color: var(--neon-green);
+            letter-spacing: 0.5px;
+        }
+
+        .footer-particles {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, var(--neon-green), transparent);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: floatParticle 8s infinite ease-in-out;
+        }
+
+        @keyframes floatParticle {
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.1;
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px);
+                opacity: 0.2;
+            }
+        }
+
+        @media (min-width: 769px) {
+            body {
+                background-color: var(--discord-bg);
+                font-family: 'Inter', -apple-system, sans-serif;
+            }
+
+            main {
+                padding-top: 85px;
+                max-width: 1440px;
+                margin: 0 auto;
+            }
+
+            .hero-publicitario {
+                height: 420px;
+                border-radius: 16px;
+                margin: 24px 40px 0 40px;
+                width: calc(100% - 80px);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+                border: 1px solid var(--discord-border);
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-desc {
+                font-size: 15px;
+            }
+
+            .section-wrapper {
+                padding: 48px 40px;
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .section-title {
+                color: var(--discord-green);
+                font-weight: 600;
+                letter-spacing: 1.5px;
+                font-size: 13px;
+                border-bottom: 1px solid var(--discord-border);
+                padding-bottom: 16px;
+                margin-bottom: 28px;
+            }
+
+            .section-title i {
+                color: var(--discord-blurple);
+            }
+
+            .stories-container {
+                gap: 20px;
+                padding-bottom: 16px;
+            }
+
+            .story-card {
+                min-width: 140px;
+                width: 140px;
+                height: 210px;
+                border-radius: 12px;
+                border: 1px solid var(--discord-border);
+                transition: all 0.25s ease;
+            }
+
+            .story-card:hover {
+                transform: translateY(-4px) scale(1.02);
+                border-color: var(--discord-green);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            }
+
+            .story-name {
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+            .services-section {
+                background-color: var(--discord-bg);
+                border-top: 1px solid var(--discord-border);
+                border-bottom: 1px solid var(--discord-border);
+            }
+
+            .services-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                padding: 0 40px 40px 40px;
+                max-width: 1440px;
+                margin: 0 auto;
+            }
+
+            .service-card {
+                background-color: var(--discord-card);
+                border: 1px solid var(--discord-border);
+                border-radius: 12px;
+                overflow: hidden;
+                transition: all 0.25s ease;
+                border-bottom: none;
+            }
+
+            .service-card:hover {
+                transform: translateY(-6px);
+                border-color: var(--discord-green);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            }
+
+            .service-header {
+                background: var(--discord-card);
+                padding: 16px 20px;
+                border-bottom: 1px solid var(--discord-border);
+            }
+
+            .service-header i {
+                background: rgba(35, 165, 90, 0.15);
+                color: var(--discord-green);
+                font-size: 16px;
+                width: 36px;
+                height: 36px;
+            }
+
+            .service-title {
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--discord-text);
+            }
+
+            .service-image-wrapper {
+                height: 200px;
+                background: var(--discord-bg);
+            }
+
+            .service-img,
+            .service-video {
+                opacity: 0.9;
+            }
+
+            .service-info {
+                padding: 16px 20px 20px;
+                background: var(--discord-card);
+            }
+
+            .service-desc {
+                font-size: 13px;
+                color: var(--discord-muted);
+                line-height: 1.5;
+                margin-bottom: 16px;
+            }
+
+            .btn-action {
+                background: var(--discord-green);
+                color: #fff;
+                font-size: 13px;
+                padding: 12px;
+                border-radius: 8px;
+                box-shadow: none;
+                transition: all 0.2s ease;
+                font-weight: 600;
+            }
+
+            .btn-action:hover {
+                background: var(--discord-green-hover);
+                transform: scale(1.02);
+                box-shadow: 0 4px 12px rgba(35, 165, 90, 0.3);
+            }
+
+            .services-carousel-container {
+                padding: 12px 0 24px 0;
+                grid-column: 1 / -1;
+                background: var(--discord-bg);
+                border-radius: 12px;
+            }
+
+            .services-carousel-track .service-card {
+                flex: 0 0 300px;
+                background: var(--discord-card);
+                border: 1px solid var(--discord-border);
+                border-radius: 12px;
+            }
+
+            .services-carousel-track .service-card:hover {
+                border-color: var(--discord-green);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+                transform: translateY(-4px);
+            }
+
+            .suggested-card {
+                min-width: 170px;
+                width: 170px;
+                background: var(--discord-card);
+                border: 1px solid var(--discord-border);
+                border-radius: 12px;
+            }
+
+            .suggested-card:hover {
+                border-color: var(--discord-green);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            }
+
+            .suggested-name {
+                font-size: 13px;
+                color: var(--discord-text);
+            }
+
+            .btn-view-profile {
+                background: var(--discord-hover);
+                border: 1px solid var(--discord-border);
+                color: var(--discord-text);
+                font-size: 12px;
+                padding: 6px 12px;
+                border-radius: 6px;
+            }
+
+            .btn-view-profile:hover {
+                background: var(--discord-green);
+                color: #fff;
+                border-color: var(--discord-green);
+            }
+
+            footer {
+                background: var(--discord-card);
+                border-top: 1px solid var(--discord-border);
+                max-width: 1440px;
+                margin: 0 auto;
+                border-radius: 0 0 16px 16px;
+            }
+
+            footer::before {
+                display: none;
+            }
+
+            .footer-form-box {
+                background: var(--discord-bg);
+                backdrop-filter: none;
+                padding: 56px 48px;
+                border-bottom: 1px solid var(--discord-border);
+                border-radius: 0;
+            }
+
+            .footer-form-box h3 {
+                font-size: 28px;
+                background: linear-gradient(135deg, var(--discord-green), var(--discord-blurple));
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                font-weight: 800;
+            }
+
+            .footer-form-box p {
+                color: var(--discord-muted);
+                font-size: 14px;
+            }
+
+            .btn-submit-corp {
+                background: var(--discord-blurple);
+                color: #fff;
+                border-radius: 8px;
+                padding: 16px;
+                font-weight: 600;
+            }
+
+            .btn-submit-corp:hover {
+                background: var(--discord-blurple-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 16px rgba(88, 101, 242, 0.3);
+            }
+
+            .btn-submit-corp::before {
+                display: none;
+            }
+
+            .footer-social {
+                padding: 32px 0;
+            }
+
+            .social-card {
+                width: 60px;
+                height: 60px;
+                border-radius: 16px;
+            }
+
+            .social-card i {
+                font-size: 26px;
+            }
+
+            .contact-bubble-card span {
+                color: var(--discord-muted);
+                font-weight: 500;
+            }
+
+            .case-modal-container {
+                max-width: 800px;
+                max-height: 90vh;
+                border-radius: 16px;
+                background: var(--discord-card);
+                border: 1px solid var(--discord-border);
+            }
+
+            .case-modal-body {
+                background: var(--discord-card);
+            }
+
+            .case-modal-title {
+                color: var(--discord-text);
+            }
+
+            .case-modal-desc {
+                color: var(--discord-muted);
+            }
+
+            .case-modal-footer {
+                background: var(--discord-card);
+                border-top: 1px solid var(--discord-border);
+            }
+
+            .case-modal-footer .btn-close-bottom {
+                background: var(--discord-hover);
+                color: var(--discord-text);
+            }
+
+            .story-modal-container {
+                max-width: 600px;
+                border-radius: 16px;
+                height: 80vh;
+                border: 1px solid var(--discord-border);
+            }
+
+            .story-modal-body {
+                background: var(--discord-card);
+            }
+
+            .story-modal-title {
+                color: var(--discord-text);
+            }
+
+            .story-modal-desc {
+                color: var(--discord-muted);
+            }
+
+            .story-modal-footer {
+                background: var(--discord-card);
+                border-top: 1px solid var(--discord-border);
+            }
+
+            .story-modal-footer .btn-close-bottom {
+                background: var(--discord-hover);
+                border: 1px solid var(--discord-border);
+                color: var(--discord-text);
+            }
+
+            .form-container {
+                background: var(--discord-card);
+                border: 1px solid var(--discord-border);
+                border-radius: 16px;
+            }
+
+            .form-header h3 {
+                color: var(--discord-green);
+            }
+
+            .service-preview {
+                background: var(--discord-bg);
+                border: 1px solid var(--discord-border);
+                border-radius: 12px;
+            }
+
+            .service-preview-title {
+                color: var(--discord-green);
+            }
+
+            .input-group input {
+                background: var(--discord-bg);
+                border: 1px solid var(--discord-border);
+                color: var(--discord-text);
+                border-radius: 8px;
+            }
+
+            .input-group input:focus {
+                border-color: var(--discord-blurple);
+            }
+
+            .fullscreen-modal-content {
+                background: var(--discord-card);
+                border: 1px solid var(--discord-border);
+                border-radius: 16px;
+            }
+
+            .fullscreen-modal-content p {
+                color: var(--discord-text);
+            }
+
+            .fullscreen-ok-btn {
+                background: var(--discord-blurple);
+                color: #fff;
+                border-radius: 8px;
+            }
+
+            .fullscreen-ok-btn:hover {
+                background: var(--discord-blurple-hover);
+            }
+
+            .header-ball {
+                right: 120px;
+                font-size: 45px;
+            }
+
+            .logo img {
+                height: 85px;
+            }
+
+            .logo-text .brand {
+                font-size: 28px;
+            }
+
+            .logo-text .sub {
+                font-size: 12px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+                padding: 0 24px 32px 24px;
+            }
+
+            .hero-publicitario {
+                height: 340px;
+                margin: 20px 24px 0 24px;
+                width: calc(100% - 48px);
+            }
+
+            .hero-title {
+                font-size: 26px;
+            }
+
+            .section-wrapper {
+                padding: 32px 24px;
+            }
+
+            .services-carousel-track .service-card {
+                flex: 0 0 260px;
+            }
+
+            .footer-form-box {
+                padding: 40px 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .services-carousel-track .service-card {
+                flex: 0 0 260px;
+            }
+            
+            .header-ball {
+                right: 30px;
+                font-size: 25px;
+            }
+
+            .logo img {
+                height: 55px;
+            }
+
+            .logo-text .brand {
+                font-size: 16px;
+            }
+
+            .logo-text .sub {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            .world-cup-badge {
+                font-size: 8px;
+                padding: 3px 10px;
+            }
+
+            .confetti {
+                display: none;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero-publicitario {
+                height: 320px;
+                border-radius: 16px;
+                margin: 20px 24px 0 24px;
+                width: calc(100% - 48px);
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                margin: 0 24px;
+                border-radius: 16px;
+                overflow: hidden;
+            }
+            .form-container {
+                max-width: 500px;
+            }
+            .case-modal-container {
+                border-radius: 24px;
+                width: 90%;
+                height: 90%;
+            }
+            .story-modal-container {
+                max-width: 600px;
+                border-radius: 24px;
+                height: 90vh;
+            }
+            .services-carousel-track .service-card {
+                flex: 0 0 320px;
+            }
+            .social-card {
+                width: 80px;
+                height: 80px;
+            }
+            .social-card i {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Estrellas decorativas -->
+        <div class="header-stars">
+            <div class="star">★</div>
+            <div class="star">⭐</div>
+            <div class="star">✦</div>
+            <div class="star">★</div>
+            <div class="star">⭐</div>
+        </div>
+
+        <!-- Confeti animado -->
+        <div class="confetti-container">
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+        </div>
+
+        <!-- Balón animado -->
+        <div class="header-ball">⚽</div>
+
+        <div class="logo">
+            <img src="logoImgBluzitsTechnology.png" alt="Bluzits Technology">
+            <div class="logo-text">
+                <span class="brand"></span>
+                <span class="sub"><span class="flag">🏆</span><span class="flag">🏆</span></span>
+            </div>
+        </div>
+
+        <div class="world-cup-badge">
+            <i class="fa-solid fa-trophy"></i> Mundial 2026
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-publicitario">
+            <div class="hero-badge">⚽ Podria interesarte</div>
+            <div class="hero-track" id="heroTrack">
+                <div class="hero-slide"><img src="paginasquevendensolas.png" class="hero-img" alt="slide"><div class="hero-content"><p class="hero-tagline">🏆 Paginas web</p><h2 class="hero-title">Landing Pages que Venden Solas</h2><p class="hero-desc">Estructuras limpias y código ultra rápido diseñado para transformar clicks en contratos reales.</p></div></div>
+                <div class="hero-slide"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1000" class="hero-img" alt="slide"><div class="hero-content"><p class="hero-tagline">⚽ Video Marketing</p><h2 class="hero-title">Edición con Alta Retención</h2><p class="hero-desc">Edición con alta calidad / demanda de cualquier tipo de videos!</p></div></div>
+                <div class="hero-slide"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000" class="hero-img" alt="slide"><div class="hero-content"><p class="hero-tagline">🌟 Brand Authority</p><h2 class="hero-title">Diseño de Identidad Premium</h2><p class="hero-desc">Hacemos que tu negocio local luzca como una multinacional.</p></div></div>
+            </div>
+            <div class="hero-dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+        </section>
+
+        <section class="section-wrapper">
+            <div class="section-title">⚽ Esto podria dejarte impresionad@!!! 🙀</div>
+            <div class="stories-container">
+                <div class="story-card" data-yt-id="jfKfPfyJRdk" data-title="Gran cambio" data-desc="Todos los días abría las puertas con la esperanza de vender más... Hoy mi negocio sigue creciendo gracias a Bluzits. Este es un testimonio real de cómo la transformación digital puede cambiar completamente la perspectiva de un negocio local." data-hashtags="#VideoMarketing,#EdiciónPremium"><div class="story-icon-badge">⚽</div><img src="grancambio.png" class="story-thumb" alt="story"><div class="story-name">Gran cambio 🏆</div></div>
+                <div class="story-card" data-yt-id="jfKfPfyJRdk" data-title="Landing page que hemos realizado" data-desc="Hemos realizado varias landing page a varios negocios, mira ejemplos increíbles de diseños que convierten visitantes en clientes." data-hashtags="#DesarrolloWeb,#SEO"><div class="story-icon-badge">⭐</div><img src="/algnasdelaslandingpage.jpg" class="story-thumb" alt="story"><div class="story-name">Cliente sorprendido 😳</div></div>
+                <div class="story-card" data-yt-id="jfKfPfyJRdk" data-title="Bluzits es genial!!" data-desc="Me encanta su rapidez, calidad y garantía. ¡Increíble! Definitivamente la mejor decisión que pude tomar para mi negocio." data-hashtags="#Branding,#Logotipo"><div class="story-icon-badge">🌟</div><img src="/imglogo.png" class="story-thumb" alt="story"><div class="story-name">Bluzits es genial!! 👌🏼</div></div>
+            </div>
+        </section>
+
+        <section class="services-section section-wrapper" style="padding:0;">
+            <div class="section-title" style="padding: 36px 24px 24px;"><i class="fa-solid fa-layer-group"></i> ⚽ Servicios Digitales 🏆</div>
+            <div class="services-grid">
+                <div class="service-card" data-service-img="landingpages.jpg" data-service-title="Landing Pages" data-service-desc="Páginas donde verdaderamente aterrizan clientes de alto valor. Optimizadas para conversión y velocidad.">
+                    <div class="service-header"><i class="fa-solid fa-rocket"></i><h3 class="service-title">⚽ Landing Pages</h3></div>
+                    <div class="service-image-wrapper"><img src="landingpages.jpg" class="service-img" alt="service"></div>
+                    <div class="service-info">
+                        <p class="service-desc">Páginas donde verdaderamente aterrizan clientes de alto valor.</p>
+                        <button class="btn-action open-form-trigger" data-service="Landing Pages">🏆 Consigue la tuya!</button>
+                    </div>
+                </div>
+                <div class="service-card" data-service-img="ediccionvideo.mp4" data-service-title="Edición de Video" data-service-desc="Postproducción premium para anuncios comerciales. Videos con alta retención y calidad profesional.">
+                    <div class="service-header"><i class="fa-solid fa-clapperboard"></i><h3 class="service-title">⚽ Edición de Video</h3></div>
+                    <div class="service-image-wrapper"><video autoplay loop muted playsinline class="service-video"><source src="ediccionvideo.mp4" type="video/mp4"></video></div>
+                    <div class="service-info">
+                        <p class="service-desc">Postproducción premium para anuncios comerciales.</p>
+                        <button class="btn-action open-form-trigger" data-service="Edición de Video">🌟 Agendar Consultoría</button>
+                    </div>
+                </div>
+
+                <div class="services-carousel-container" id="carouselContainer">
+                    <div class="services-carousel-track" id="carouselTrack">
+                        <div class="service-card" data-service-img="imgLogo.png" data-service-title="Logotipos" data-service-desc="Los mejores logos! Tu imaginas, nosotros diseñamos. Identidad visual única y profesional.">
+                            <div class="service-header"><i class="fa-solid fa-pen-nib"></i><h3 class="service-title">⚽ Logotipos</h3></div>
+                            <div class="service-image-wrapper"><img src="imgLogo.png" class="service-img" draggable="false" alt="logo"></div>
+                            <div class="service-info">
+                                <p class="service-desc">Los mejores logos! Tu imaginas, nosotros diseñamos.</p>
+                                <button class="btn-action open-form-trigger" data-service="Logotipos">🏆 ¡Consigue el tuyo!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="losMejoreBanners.jpg" data-service-title="Flyers y Banners" data-service-desc="Diseños de alto impacto para tus redes y eventos. Captura la atención de tu audiencia.">
+                            <div class="service-header"><i class="fa-solid fa-palette"></i><h3 class="service-title">⚽ Flyers y Banners</h3></div>
+                            <div class="service-image-wrapper"><img src="losMejoreBanners.jpg" class="service-img" draggable="false" alt="flyers"></div>
+                            <div class="service-info">
+                                <p class="service-desc">Diseños de alto impacto para tus redes y eventos.</p>
+                                <button class="btn-action open-form-trigger" data-service="Flyers y Banners">🌟 ¡Consigue el tuyo!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="dulceproposito.jpg" data-service-title="Volantes y Panfletos" data-service-desc="No tires tu dinero a la basura con publicidad física y digital que no vende. Diseños que convierten.">
+                            <div class="service-header"><i class="fa-solid fa-scroll"></i><h3 class="service-title">⚽ Volantes y Panfletos</h3></div>
+                            <div class="service-image-wrapper"><img src="dulceproposito.jpg" class="service-img" draggable="false" alt="volantes"></div>
+                            <div class="service-info">
+                                <p class="service-desc">No tires tu dinero a la basura con publicidad física y digital que no vende.</p>
+                                <button class="btn-action open-form-trigger" data-service="Volantes">🏆 Mejor, prueba con nosotros!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="imgLogo.png" data-service-title="Logotipos" data-service-desc="Los mejores logos! Tu imaginas, nosotros diseñamos. Identidad visual única y profesional.">
+                            <div class="service-header"><i class="fa-solid fa-pen-nib"></i><h3 class="service-title">⚽ Logotipos</h3></div>
+                            <div class="service-image-wrapper"><img src="imgLogo.png" class="service-img" draggable="false" alt="logo"></div>
+                            <div class="service-info">
+                                <p class="service-desc">Los mejores logos! Tu imaginas, nosotros diseñamos.</p>
+                                <button class="btn-action open-form-trigger" data-service="Logotipos">🏆 ¡Consigue el tuyo!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="losMejoreBanners.jpg" data-service-title="Flyers y Banners" data-service-desc="Diseños de alto impacto para tus redes y eventos. Captura la atención de tu audiencia.">
+                            <div class="service-header"><i class="fa-solid fa-palette"></i><h3 class="service-title">⚽ Flyers y Banners</h3></div>
+                            <div class="service-image-wrapper"><img src="losMejoreBanners.jpg" class="service-img" draggable="false" alt="flyers"></div>
+                            <div class="service-info">
+                                <p class="service-desc">Diseños de alto impacto para tus redes y eventos.</p>
+                                <button class="btn-action open-form-trigger" data-service="Flyers y Banners">🌟 ¡Consigue el tuyo!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="dulceproposito.jpg" data-service-title="Volantes y Panfletos" data-service-desc="No tires tu dinero a la basura con publicidad física y digital que no vende. Diseños que convierten.">
+                            <div class="service-header"><i class="fa-solid fa-scroll"></i><h3 class="service-title">⚽ Volantes y Panfletos</h3></div>
+                            <div class="service-image-wrapper"><img src="dulceproposito.jpg" class="service-img" draggable="false" alt="volantes"></div>
+                            <div class="service-info">
+                                <p class="service-desc">No tires tu dinero a la basura con publicidad física y digital que no vende.</p>
+                                <button class="btn-action open-form-trigger" data-service="Volantes">🏆 Mejor, prueba con nosotros!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="imgLogo.png" data-service-title="Logotipos" data-service-desc="Los mejores logos! Tu imaginas, nosotros diseñamos. Identidad visual única y profesional.">
+                            <div class="service-header"><i class="fa-solid fa-pen-nib"></i><h3 class="service-title">⚽ Logotipos</h3></div>
+                            <div class="service-image-wrapper"><img src="imgLogo.png" class="service-img" draggable="false" alt="logo"></div>
+                            <div class="service-info">
+                                <p class="service-desc">Los mejores logos! Tu imaginas, nosotros diseñamos.</p>
+                                <button class="btn-action open-form-trigger" data-service="Logotipos">🏆 ¡Consigue el tuyo!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="losMejoreBanners.jpg" data-service-title="Flyers y Banners" data-service-desc="Diseños de alto impacto para tus redes y eventos. Captura la atención de tu audiencia.">
+                            <div class="service-header"><i class="fa-solid fa-palette"></i><h3 class="service-title">⚽ Flyers y Banners</h3></div>
+                            <div class="service-image-wrapper"><img src="losMejoreBanners.jpg" class="service-img" draggable="false" alt="flyers"></div>
+                            <div class="service-info">
+                                <p class="service-desc">Diseños de alto impacto para tus redes y eventos.</p>
+                                <button class="btn-action open-form-trigger" data-service="Flyers y Banners">🌟 ¡Consigue el tuyo!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="dulceproposito.jpg" data-service-title="Volantes y Panfletos" data-service-desc="No tires tu dinero a la basura con publicidad física y digital que no vende. Diseños que convierten.">
+                            <div class="service-header"><i class="fa-solid fa-scroll"></i><h3 class="service-title">⚽ Volantes y Panfletos</h3></div>
+                            <div class="service-image-wrapper"><img src="dulceproposito.jpg" class="service-img" draggable="false" alt="volantes"></div>
+                            <div class="service-info">
+                                <p class="service-desc">No tires tu dinero a la basura con publicidad física y digital que no vende.</p>
+                                <button class="btn-action open-form-trigger" data-service="Volantes">🏆 Mejor, prueba con nosotros!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="imgLogo.png" data-service-title="Logotipos" data-service-desc="Los mejores logos! Tu imaginas, nosotros diseñamos. Identidad visual única y profesional.">
+                            <div class="service-header"><i class="fa-solid fa-pen-nib"></i><h3 class="service-title">⚽ Logotipos</h3></div>
+                            <div class="service-image-wrapper"><img src="imgLogo.png" class="service-img" draggable="false" alt="logo"></div>
+                            <div class="service-info">
+                                <p class="service-desc">Los mejores logos! Tu imaginas, nosotros diseñamos.</p>
+                                <button class="btn-action open-form-trigger" data-service="Logotipos">🏆 ¡Consigue el tuyo!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="losMejoreBanners.jpg" data-service-title="Flyers y Banners" data-service-desc="Diseños de alto impacto para tus redes y eventos. Captura la atención de tu audiencia.">
+                            <div class="service-header"><i class="fa-solid fa-palette"></i><h3 class="service-title">⚽ Flyers y Banners</h3></div>
+                            <div class="service-image-wrapper"><img src="losMejoreBanners.jpg" class="service-img" draggable="false" alt="flyers"></div>
+                            <div class="service-info">
+                                <p class="service-desc">Diseños de alto impacto para tus redes y eventos.</p>
+                                <button class="btn-action open-form-trigger" data-service="Flyers y Banners">🌟 ¡Consigue el tuyo!</button>
+                            </div>
+                        </div>
+                        <div class="service-card" data-service-img="dulceproposito.jpg" data-service-title="Volantes y Panfletos" data-service-desc="No tires tu dinero a la basura con publicidad física y digital que no vende. Diseños que convierten.">
+                            <div class="service-header"><i class="fa-solid fa-scroll"></i><h3 class="service-title">⚽ Volantes y Panfletos</h3></div>
+                            <div class="service-image-wrapper"><img src="dulceproposito.jpg" class="service-img" draggable="false" alt="volantes"></div>
+                            <div class="service-info">
+                                <p class="service-desc">No tires tu dinero a la basura con publicidad física y digital que no vende.</p>
+                                <button class="btn-action open-form-trigger" data-service="Volantes">🏆 Mejor, prueba con nosotros!</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br><br><br>
+                <div class="service-card" data-service-img="googlemaps.png" data-service-title="Visibilidad Local" data-service-desc="Hacemos que tu negocio sea reconocido en las redes y calles. SEO local y presencia digital.">
+                    <div class="service-header"><i class="fa-solid fa-location-crosshairs"></i><h3 class="service-title">⚽ Visibilidad</h3></div>
+                    <div class="service-image-wrapper"><img src="googlemaps.png" class="service-img" alt="maps"></div>
+                    <div class="service-info">
+                        <p class="service-desc">Hacemos que tu negocio sea reconocido en las redes y calles.</p>
+                        <button class="btn-action open-form-trigger" data-service="Google Maps SEO">🌟 Agendar Consultoría</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-wrapper">
+            <div class="section-title"><i class="fa-regular fa-star"></i> ⚽ Alianzas y Casos de Éxito 🏆</div>
+            <div class="stories-container">
+                <div class="suggested-card alliance-trigger" data-img="imperiodelabelleza.jpg" data-name="Imperio de la belleza" data-desc="Landing page moderna con funciones móviles." data-service-img="imperiodelabelleza.jpg" data-service-title="Imperio de la belleza" data-service-desc="Landing page moderna con funciones móviles y diseño responsive de alta conversión.">
+                    <div class="suggested-banner-box"><img src="imperiodelabelleza.jpg" alt="caso"></div>
+                    <div class="suggested-info"><div class="suggested-name">🌟 Imperio de la belleza</div><button class="btn-view-profile">Ver</button></div>
+                </div>
+                <div class="suggested-card alliance-trigger" data-img="aglometal.jpeg" data-name="Aglometal" data-desc="Landing page para cotizaciones rápidas." data-service-img="aglometal.jpeg" data-service-title="Aglometal" data-service-desc="Landing page para cotizaciones rápidas con diseño industrial moderno.">
+                    <div class="suggested-banner-box"><img src="aglometal.jpeg" alt="caso"></div>
+                    <div class="suggested-info"><div class="suggested-name">🏆 Aglometal</div><button class="btn-view-profile">Ver</button></div>
+                </div>
+                <div class="suggested-card alliance-trigger" data-img="serviciosconleison.jpeg" data-name="Servicios con Leison" data-desc="Página web tipo galería profesional." data-service-img="serviciosconleison.jpeg" data-service-title="Servicios con Leison" data-service-desc="Página web tipo galería profesional para mostrar servicios y portafolio.">
+                    <div class="suggested-banner-box"><img src="serviciosconleison.jpeg" alt="caso"></div>
+                    <div class="suggested-info"><div class="suggested-name">⚽ Servicios con Leison</div><button class="btn-view-profile">Ver</button></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-particles" id="footerParticles"></div>
+        <div class="footer-form-box">
+            <h3>⚽ ¿Listo para hacer crecer tu negocio? 🏆</h3>
+            <p>Déjanos tus datos y te contactaremos en menos de 24 horas!</p>
+            <form id="footerForm" action="https://formsubmit.co/academiaimpeiro@gmail.com" method="POST">
+                <input type="hidden" name="_next" value="gracias.html">
+                <input type="hidden" name="_captcha" value="false">
+                <div class="input-group"><label>🏆 Nombre</label><input type="text" name="Nombre" required></div>
+                <div class="input-group"><label>⚽ WhatsApp</label><input type="tel" name="Telefono" required></div>
+                <div class="input-group"><label>🌟 Ubicación</label><input type="text" name="Ubicacion" required></div>
+                <button type="submit" class="btn-submit-corp">🏆 Enviar ⚽</button>
+            </form>
+        </div>
+        <div class="footer-social">
+            <div class="contact-stories-container">
+                <a href="https://www.tiktok.com/@bluzitstechnology?is_from_webapp=1&sender_device=pc" target="_blank" class="contact-bubble-card">
+                    <div class="social-card tiktok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <span>⚽ TikTok</span>
+                </a>
+                <a href="https://wa.me/+573181630496" target="_blank" class="contact-bubble-card">
+                    <div class="social-card whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <span>🏆 WhatsApp</span>
+                </a>
+                <a href="https://www.facebook.com/BluzitsTechnology?locale=es_LA" target="_blank" class="contact-bubble-card">
+                    <div class="social-card facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <span>🌟 Facebook</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALES -->
+    <div class="fullscreen-recommendation-modal" id="fullscreenModal"><div class="fullscreen-modal-content"><p>⚽ Ajusta el tamaño de la pantalla para una mejor experiencia 🏆</p><button class="fullscreen-ok-btn" id="fullscreenOkBtn">🌟 Ok ⚽</button></div></div>
+    <div class="case-modal-overlay" id="allianceModalOverlay"><div class="case-modal-container"><div class="case-modal-img-box"><img id="allianceModalImg" alt="modal"></div><div class="case-modal-body-wrapper"><div class="case-modal-body"><h4 class="case-modal-title" id="allianceModalTitle"></h4><p class="case-modal-desc" id="allianceModalDesc"></p></div></div><div class="case-modal-footer"><button class="btn-close-bottom" id="closeAllianceBtn"><i class="fa-solid fa-xmark"></i></button><button class="btn-action" id="allianceContactBtn">⚽ Contactar 🏆</button></div></div></div>
+    <div class="story-modal" id="storyModal"><div class="story-modal-container"><div class="story-video-box"><div id="yt-player"></div></div><div class="story-modal-body"><div id="storyContent"><h4 class="story-modal-title" id="modalTitle"></h4><p class="story-modal-desc"><span id="modalDescShort"></span><span id="modalDescFull" class="story-desc-full"></span><button class="btn-ver-mas" id="btnVerMas">⚽ Ver más 🏆</button></p><div class="story-hashtags" id="modalHashtags"></div></div><div class="story-form-overlay" id="storyFormOverlay"><button class="btn-cerrar-form" id="btnCerrarForm"><i class="fa-solid fa-chevron-left"></i></button><div class="story-form-content"><h3>⚽ ¿Listo para comenzar? 🏆</h3><form id="storyForm" action="https://formsubmit.co/academiaimpeiro@gmail.com" method="POST"><input type="hidden" name="_next" value="gracias.html"><input type="hidden" name="Servicio Solicitado" id="inputHiddenServiceStory"><div class="input-group"><label>🌟 Nombre</label><input type="text" name="Nombre" required></div><div class="input-group"><label>⚽ WhatsApp</label><input type="tel" name="Telefono" required></div><div class="input-group"><label>🏆 Ubicación</label><input type="text" name="Ubicacion" required></div><button type="submit" class="btn-action">⚽ Enviar 🏆</button></form></div></div></div><div class="story-modal-footer"><button class="btn-close-bottom" id="closeStoryBtn"><i class="fa-solid fa-xmark"></i></button><button class="btn-action" id="btnAbrirForm">🌟 Me Interesa ⚽</button></div></div></div>
+
+    <!-- FORM MODAL -->
+    <div class="form-modal" id="formModal">
+        <div class="form-container">
+            <div class="form-header">
+                <h3>⚽ Solicitar Información 🏆</h3>
+                <button class="form-close-btn" id="closeFormBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="service-preview" id="servicePreview">
+                <img id="previewImg" class="service-preview-img" src="" alt="Servicio">
+                <div class="service-preview-info">
+                    <div class="service-preview-title" id="previewTitle"></div>
+                    <div class="service-preview-desc" id="previewDesc"></div>
+                </div>
+            </div>
+            <form id="serviceForm" action="https://formsubmit.co/academiaimpeiro@gmail.com" method="POST">
+                <input type="hidden" name="_next" value="gracias.html">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="Servicio Solicitado" id="inputHiddenService">
+                <div class="input-group">
+                    <label>⚽ Nombre Completo</label>
+                    <input type="text" name="Nombre" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="input-group">
+                    <label>🏆 WhatsApp</label>
+                    <input type="tel" name="Telefono" required placeholder="+57 300 000 0000">
+                </div>
+                <div class="input-group">
+                    <label>🌟 Ubicación</label>
+                    <input type="text" name="Ubicacion" required placeholder="Ciudad, País">
+                </div>
+                <button type="submit" class="btn-action">⚽ Enviar Solicitud 🏆 <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        (function() {
+            // ==================== HERO SLIDER ====================
+            const track = document.getElementById('heroTrack');
+            const dots = document.querySelectorAll('.dot');
+            let currentSlide = 0;
+
+            function updateHeroSlider() {
+                if (track) track.style.transform = `translateX(-${currentSlide * 33.333}%)`;
+                dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            }
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % 3;
+                updateHeroSlider();
+            }, 5000);
+
+            // ==================== BLOQUEO Y RESTAURACIÓN DE SCROLL ====================
+            let scrollPosition = 0;
+
+            function lockBodyScroll() {
+                scrollPosition = window.scrollY;
+                document.body.classList.add('modal-open');
+                document.body.style.top = `-${scrollPosition}px`;
+            }
+
+            function unlockBodyScroll() {
+                document.body.classList.remove('modal-open');
+                document.body.style.top = '';
+                window.scrollTo(0, scrollPosition);
+            }
+
+            // ==================== ALLIANCE MODAL ====================
+            const allianceOverlay = document.getElementById('allianceModalOverlay');
+            const closeAlliance = document.getElementById('closeAllianceBtn');
+            const allianceContactBtn = document.getElementById('allianceContactBtn');
+
+            function openAllianceModal(img, title, desc, serviceImg, serviceTitle, serviceDesc) {
+                document.getElementById('allianceModalImg').src = img;
+                document.getElementById('allianceModalTitle').innerText = title;
+                document.getElementById('allianceModalDesc').innerText = desc;
+                allianceOverlay.classList.add('active');
+                lockBodyScroll();
+
+                window.currentServiceData = {
+                    img: serviceImg || img,
+                    title: serviceTitle || title,
+                    desc: serviceDesc || desc
+                };
+            }
+
+            function closeAllianceModalFunc() {
+                allianceOverlay.classList.remove('active');
+                unlockBodyScroll();
+            }
+
+            document.querySelectorAll('.alliance-trigger').forEach(el => {
+                el.addEventListener('click', () => openAllianceModal(
+                    el.dataset.img,
+                    el.dataset.name,
+                    el.dataset.desc,
+                    el.dataset.serviceImg,
+                    el.dataset.serviceTitle,
+                    el.dataset.serviceDesc
+                ));
+            });
+
+            if (closeAlliance) closeAlliance.addEventListener('click', closeAllianceModalFunc);
+            if (allianceOverlay) allianceOverlay.addEventListener('click', (e) => { if (e.target === allianceOverlay) closeAllianceModalFunc(); });
+            if (allianceContactBtn) allianceContactBtn.addEventListener('click', () => {
+                const title = document.getElementById('allianceModalTitle').innerText;
+                const desc = document.getElementById('allianceModalDesc').innerText;
+                const img = document.getElementById('allianceModalImg').src;
+                closeAllianceModalFunc();
+                openFormWithService(title, desc, img);
+            });
+
+            // ==================== STORY MODAL ====================
+            const storyModal = document.getElementById('storyModal');
+            const closeStoryBtn = document.getElementById('closeStoryBtn');
+            let player = null;
+
+            window.onYouTubeIframeAPIReady = function() {
+                player = new YT.Player('yt-player', {
+                    height: '100%',
+                    width: '100%',
+                    videoId: '',
+                    playerVars: { autoplay: 1, controls: 0, playsinline: 1 },
+                    events: { onStateChange: function(e) { if (e.data === YT.PlayerState.ENDED && player) player.playVideo(); } }
+                });
+            };
+
+            function openStoryModal(ytId, title, desc, hashtags) {
+                document.getElementById('modalTitle').innerText = title;
+                document.getElementById('inputHiddenServiceStory').value = title;
+                const shortSpan = document.getElementById('modalDescShort');
+                const fullSpan = document.getElementById('modalDescFull');
+                const btnVer = document.getElementById('btnVerMas');
+                if (desc.length > 150) {
+                    shortSpan.innerText = desc.substring(0, 150) + '... ';
+                    fullSpan.innerText = desc.substring(150);
+                    fullSpan.classList.remove('show');
+                    if (btnVer) btnVer.style.display = 'inline-block';
+                    if (btnVer) btnVer.onclick = () => fullSpan.classList.toggle('show');
+                } else {
+                    shortSpan.innerText = desc;
+                    fullSpan.innerText = '';
+                    if (btnVer) btnVer.style.display = 'none';
+                }
+                const hashContainer = document.getElementById('modalHashtags');
+                if (hashContainer) {
+                    hashContainer.innerHTML = '';
+                    if (hashtags) hashtags.split(',').forEach(tag => {
+                        let span = document.createElement('span');
+                        span.className = 'story-hashtag';
+                        span.innerText = tag.trim();
+                        hashContainer.appendChild(span);
+                    });
+                }
+                storyModal.classList.add('active');
+                lockBodyScroll();
+                document.getElementById('storyFormOverlay').classList.remove('active');
+                if (player && player.loadVideoById) player.loadVideoById(ytId);
+            }
+
+            function closeStoryModalFunc() {
+                storyModal.classList.remove('active');
+                unlockBodyScroll();
+                if (player && player.stopVideo) player.stopVideo();
+            }
+
+            document.querySelectorAll('.story-card').forEach(card => {
+                card.addEventListener('click', () => openStoryModal(card.dataset.ytId, card.dataset.title, card.dataset.desc, card.dataset
+                    .hashtags));
+            });
+
+            if (closeStoryBtn) closeStoryBtn.addEventListener('click', closeStoryModalFunc);
+
+            const btnAbrirForm = document.getElementById('btnAbrirForm');
+            const btnCerrarForm = document.getElementById('btnCerrarForm');
+            if (btnAbrirForm) btnAbrirForm.addEventListener('click', () => {
+                const title = document.getElementById('modalTitle').innerText;
+                openFormWithService(title, 'Servicio profesional de alta calidad', 'default.jpg');
+                closeStoryModalFunc();
+            });
+            if (btnCerrarForm) btnCerrarForm.addEventListener('click', () => document.getElementById('storyFormOverlay').classList.remove(
+                'active'));
+
+            // ==================== FORM MODAL ====================
+            const formModal = document.getElementById('formModal');
+            const closeFormBtn = document.getElementById('closeFormBtn');
+            const previewImg = document.getElementById('previewImg');
+            const previewTitle = document.getElementById('previewTitle');
+            const previewDesc = document.getElementById('previewDesc');
+            const inputHiddenService = document.getElementById('inputHiddenService');
+
+            function openFormWithService(serviceName, serviceDesc, serviceImg) {
+                previewTitle.innerText = serviceName;
+                previewDesc.innerText = serviceDesc || 'Servicio profesional de alta calidad';
+                if (serviceImg && serviceImg !== '') {
+                    previewImg.src = serviceImg;
+                } else {
+                    previewImg.src = 'default.jpg';
+                }
+                inputHiddenService.value = serviceName;
+                formModal.classList.add('active');
+                lockBodyScroll();
+            }
+
+            function closeFormModalFunc() {
+                formModal.classList.remove('active');
+                unlockBodyScroll();
+            }
+
+            document.querySelectorAll('.open-form-trigger').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const serviceName = btn.dataset.service;
+                    const card = btn.closest('.service-card');
+                    let serviceImg = '';
+                    let serviceDesc = '';
+                    if (card) {
+                        const imgElement = card.querySelector('.service-img, .service-video');
+                        if (imgElement) serviceImg = imgElement.src || imgElement.currentSrc;
+                        const descElement = card.querySelector('.service-desc');
+                        if (descElement) serviceDesc = descElement.innerText;
+                    }
+                    openFormWithService(serviceName, serviceDesc, serviceImg);
+                });
+            });
+
+            if (closeFormBtn) closeFormBtn.addEventListener('click', closeFormModalFunc);
+            if (formModal) formModal.addEventListener('click', (e) => { if (e.target === formModal) closeFormModalFunc(); });
+
+            // ==================== FULLSCREEN MODAL ====================
+            const fullscreenModal = document.getElementById('fullscreenModal');
+            let modalShown = false;
+            setTimeout(() => {
+                if (!modalShown && fullscreenModal) {
+                    fullscreenModal.classList.add('active');
+                    lockBodyScroll();
+                    modalShown = true;
+                }
+            }, 10000);
+
+            const fullscreenOkBtn = document.getElementById('fullscreenOkBtn');
+            if (fullscreenOkBtn) fullscreenOkBtn.addEventListener('click', () => {
+                fullscreenModal.classList.remove('active');
+                unlockBodyScroll();
+                if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+            });
+
+            if (fullscreenModal) fullscreenModal.addEventListener('click', (e) => {
+                if (e.target === fullscreenModal) {
+                    fullscreenModal.classList.remove('active');
+                    unlockBodyScroll();
+                }
+            });
+
+            // ==================== CARRUSEL ====================
+            const container = document.getElementById('carouselContainer');
+            const carouselTrack = document.getElementById('carouselTrack');
+
+            if (container && carouselTrack) {
+                let isDragging = false;
+                let startX = 0;
+                let startY = 0;
+                let scrollLeftCurrent = 0;
+                let animationId = null;
+                let autoPlayTimeout = null;
+                let isPaused = false;
+                let isSwiping = false;
+
+                const getSpeed = () => {
+                    if (window.innerWidth <= 768) return 0.6;
+                    if (window.innerWidth <= 1024) return 0.8;
+                    return 1.0;
+                };
+
+                let speed = getSpeed();
+                const delayToResume = 3000;
+
+                function startAutoPlay() {
+                    stopAutoPlay();
+
+                    function animate() {
+                        if (!isPaused && !isDragging) {
+                            scrollLeftCurrent += speed;
+                            const maxScroll = carouselTrack.scrollWidth - container.clientWidth;
+                            if (scrollLeftCurrent >= maxScroll) {
+                                scrollLeftCurrent = 0;
+                            }
+                            container.scrollLeft = scrollLeftCurrent;
+                        }
+                        animationId = requestAnimationFrame(animate);
+                    }
+                    animationId = requestAnimationFrame(animate);
+                }
+
+                function stopAutoPlay() {
+                    if (animationId) {
+                        cancelAnimationFrame(animationId);
+                        animationId = null;
+                    }
+                    if (autoPlayTimeout) {
+                        clearTimeout(autoPlayTimeout);
+                        autoPlayTimeout = null;
+                    }
+                }
+
+                function pauseAutoPlay() {
+                    isPaused = true;
+                    stopAutoPlay();
+                }
+
+                function resumeAutoPlay() {
+                    isPaused = false;
+                    if (!animationId) {
+                        startAutoPlay();
+                    }
+                }
+
+                function resetInteractionTimer() {
+                    pauseAutoPlay();
+                    if (autoPlayTimeout) clearTimeout(autoPlayTimeout);
+                    autoPlayTimeout = setTimeout(() => {
+                        resumeAutoPlay();
+                    }, delayToResume);
+                }
+
+                // MOUSE EVENTS
+                container.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    isSwiping = false;
+                    pauseAutoPlay();
+                    startX = e.pageX;
+                    startY = e.pageY;
+                    scrollLeftCurrent = container.scrollLeft;
+                    container.style.cursor = 'grabbing';
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    const dx = e.pageX - startX;
+                    const dy = Math.abs(e.pageY - startY);
+                    if (dy > 10 && !isSwiping) {
+                        isSwiping = true;
+                        return;
+                    }
+                    if (!isSwiping) {
+                        container.scrollLeft = scrollLeftCurrent - dx;
+                    }
+                });
+
+                window.addEventListener('mouseup', () => {
+                    if (isDragging) {
+                        isDragging = false;
+                        container.style.cursor = 'grab';
+                        scrollLeftCurrent = container.scrollLeft;
+                        isSwiping = false;
+                        resetInteractionTimer();
+                    }
+                });
+
+                // TOUCH EVENTS
+                let touchStartX = 0;
+                let touchStartY = 0;
+                let isTouchDragging = false;
+                let isTouchSwiping = false;
+
+                container.addEventListener('touchstart', (e) => {
+                    const touch = e.touches[0];
+                    touchStartX = touch.pageX;
+                    touchStartY = touch.pageY;
+                    isTouchDragging = true;
+                    isTouchSwiping = false;
+                    pauseAutoPlay();
+                    scrollLeftCurrent = container.scrollLeft;
+                }, { passive: true });
+
+                container.addEventListener('touchmove', (e) => {
+                    if (!isTouchDragging) return;
+                    const touch = e.touches[0];
+                    const dx = touch.pageX - touchStartX;
+                    const dy = Math.abs(touch.pageY - touchStartY);
+
+                    if (dy > 15 && !isTouchSwiping) {
+                        isTouchSwiping = true;
+                        return;
+                    }
+
+                    if (!isTouchSwiping) {
+                        e.preventDefault();
+                        container.scrollLeft = scrollLeftCurrent - dx;
+                    }
+                }, { passive: false });
+
+                container.addEventListener('touchend', () => {
+                    if (isTouchDragging) {
+                        isTouchDragging = false;
+                        scrollLeftCurrent = container.scrollLeft;
+                        isTouchSwiping = false;
+                        resetInteractionTimer();
+                    }
+                }, { passive: true });
+
+                container.addEventListener('mouseenter', () => {
+                    pauseAutoPlay();
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    if (!isDragging) {
+                        resetInteractionTimer();
+                    }
+                });
+
+                window.addEventListener('resize', () => {
+                    speed = getSpeed();
+                });
+
+                startAutoPlay();
+
+                window.addEventListener('beforeunload', () => {
+                    stopAutoPlay();
+                });
+            }
+
+            // ==================== PARTÍCULAS DEL FOOTER ====================
+            function createFooterParticles() {
+                const container = document.getElementById('footerParticles');
+                if (!container) return;
+
+                const particleCount = 25;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    const size = Math.random() * 4 + 2;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.bottom = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 8 + 's';
+                    particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                    container.appendChild(particle);
+                }
+            }
+
+            createFooterParticles();
+        })();
+    </script>
+</body>
+</html>
